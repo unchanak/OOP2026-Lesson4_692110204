@@ -21,7 +21,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: Task 1 model package
-          command: ./scripts/run-test.sh ModelTest src/com/campus/shop/model/Product.java src/com/campus/shop/model
+          command: ./scripts/run-test.sh ModelTest src/com/campus/shop/model/com.campus.shop.model.Product.java src/com/campus/shop/model
           timeout: 2
           max-score: 1
 
@@ -30,7 +30,7 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: Task 2 public
-          command: ./scripts/run-test.sh PublicTest src/com/campus/shop/model/Product.java src/com/campus/shop/model
+          command: ./scripts/run-test.sh PublicTest src/com/campus/shop/model/com.campus.shop.model.Product.java src/com/campus/shop/model
           timeout: 2
           max-score: 1
 
@@ -39,25 +39,25 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: Task 3 util package
-          command: ./scripts/run-test.sh UtilTest src/com/campus/shop/util/PriceUtil.java src/com/campus/shop/model src/com/campus/shop/util
+          command: ./scripts/run-test.sh UtilTest src/com/campus/shop/util/com.campus.shop.util.PriceUtil.java src/com/campus/shop/model src/com/campus/shop/util
           timeout: 2
           max-score: 1
 
-      - name: Task 4 StoreReport
+      - name: Task 4 com.campus.shop.app.StoreReport
         id: app
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Task 4 StoreReport
-          command: ./scripts/run-test.sh AppTest src/com/campus/shop/app/StoreReport.java src/com/campus/shop/model src/com/campus/shop/app/StoreReport.java
+          test-name: Task 4 com.campus.shop.app.StoreReport
+          command: ./scripts/run-test.sh AppTest src/com/campus/shop/app/com.campus.shop.app.StoreReport.java src/com/campus/shop/model src/com/campus/shop/app/com.campus.shop.app.StoreReport.java
           timeout: 2
           max-score: 1
 
-      - name: Task 5 Main imports
+      - name: Task 5 com.campus.shop.app.Main imports
         id: imports
         uses: classroom-resources/autograding-command-grader@v1
         with:
-          test-name: Task 5 Main imports
-          command: ./scripts/run-test.sh ImportTest src/com/campus/shop/app/Main.java src/com
+          test-name: Task 5 com.campus.shop.app.Main imports
+          command: ./scripts/run-test.sh ImportTest src/com/campus/shop/app/com.campus.shop.app.Main.java src/com
           timeout: 2
           max-score: 1
 

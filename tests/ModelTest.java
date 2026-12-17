@@ -4,12 +4,12 @@
 public class ModelTest {
     static final String PKG = "com.campus.shop.model";
     static final String DIR = "src/com/campus/shop/model/";
-    static final String[] NAMES = {"Product", "Shop", "Date"};
+    static final String[] NAMES = {"com.campus.shop.model.Product", "com.campus.shop.model.Shop", "com.campus.shop.model.Date"};
 
     public static void main(String[] args) {
         System.out.println("=== Task 1: model package ===");
 
-        Check.test("Product.java, Shop.java and Date.java are in " + DIR, () -> {
+        Check.test("com.campus.shop.model.Product.java, com.campus.shop.model.Shop.java and com.campus.shop.model.Date.java are in " + DIR, () -> {
             for (String n : NAMES) {
                 if (!Check.exists(DIR + n + ".java")) return DIR + n + ".java not found";
             }
@@ -25,7 +25,7 @@ public class ModelTest {
             return null;
         });
 
-        Check.test("old files src/Product.java, src/Shop.java, src/Date.java are gone", () -> {
+        Check.test("old files src/com.campus.shop.model.Product.java, src/com.campus.shop.model.Shop.java, src/com.campus.shop.model.Date.java are gone", () -> {
             for (String n : NAMES) {
                 if (Check.exists("src/" + n + ".java")) {
                     return "src/" + n + ".java is still there - move the file, do not copy it";
@@ -34,7 +34,7 @@ public class ModelTest {
             return null;
         });
 
-        Check.test("the classes load by full name " + PKG + ".Product, .Shop, .Date", () -> {
+        Check.test("the classes load by full name " + PKG + ".com.campus.shop.model.Product, .com.campus.shop.model.Shop, .com.campus.shop.model.Date", () -> {
             for (String n : NAMES) {
                 if (Check.loadClass(PKG + "." + n) == null) {
                     return "class " + PKG + "." + n + " not found - check the package line of " + n + ".java";
@@ -43,8 +43,8 @@ public class ModelTest {
             return null;
         });
 
-        Check.test("out/com/campus/shop/model/Product.class exists (out mirrors src)", () -> {
-            if (Check.exists("out/com/campus/shop/model/Product.class")) return null;
+        Check.test("out/com/campus/shop/model/com.campus.shop.model.Product.class exists (out mirrors src)", () -> {
+            if (Check.exists("out/com/campus/shop/model/com.campus.shop.model.Product.class")) return null;
             return "not found - the package line decides where javac puts the .class file";
         });
 

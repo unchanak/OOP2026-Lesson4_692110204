@@ -15,12 +15,12 @@ Before (now):
 
 ```
 src/
-├── Product.java
-├── Shop.java
-├── Date.java
-├── PriceUtil.java
-├── StoreReport.java
-└── Main.java
+├── com.campus.shop.model.Product.java
+├── com.campus.shop.model.Shop.java
+├── com.campus.shop.model.Date.java
+├── com.campus.shop.util.PriceUtil.java
+├── com.campus.shop.app.StoreReport.java
+└── com.campus.shop.app.Main.java
 ```
 
 After (when you are done):
@@ -29,14 +29,14 @@ After (when you are done):
 src/
 └── com/campus/shop/
     ├── model/
-    │   ├── Product.java     package com.campus.shop.model;
-    │   ├── Shop.java        package com.campus.shop.model;
-    │   └── Date.java        package com.campus.shop.model;
+    │   ├── com.campus.shop.model.Product.java     package com.campus.shop.model;
+    │   ├── com.campus.shop.model.Shop.java        package com.campus.shop.model;
+    │   └── com.campus.shop.model.Date.java        package com.campus.shop.model;
     ├── util/
-    │   └── PriceUtil.java   package com.campus.shop.util;
+    │   └── com.campus.shop.util.PriceUtil.java   package com.campus.shop.util;
     └── app/
-        ├── StoreReport.java package com.campus.shop.app;
-        └── Main.java        package com.campus.shop.app;
+        ├── com.campus.shop.app.StoreReport.java package com.campus.shop.app;
+        └── com.campus.shop.app.Main.java        package com.campus.shop.app;
 ```
 
 `com.campus.shop.model` → folder `com/campus/shop/model/`. One dot = one folder.
@@ -66,20 +66,20 @@ src/
 
 **Do not edit `tests/`, `scripts/` or `.github/`.** Change code only in `src/`.
 
-Do not use `private` on fields or methods (that is Lesson 5). Do **not** make fields `public` either. The only `private` in this lab is the constructor of `PriceUtil`. Do not use `extends`, `interface`, `abstract`, `protected`, `ArrayList` or `Scanner`.
+Do not use `private` on fields or methods (that is Lesson 5). Do **not** make fields `public` either. The only `private` in this lab is the constructor of `com.campus.shop.util.PriceUtil`. Do not use `extends`, `interface`, `abstract`, `protected`, `ArrayList` or `Scanner`.
 
 ### Before you start: the program already runs
 
 ```bash
 javac -d out src/*.java
-java -cp out Main
+java -cp out com.campus.shop.app.Main
 ```
 
 It prints the 8 lines of Task 6. Your goal: the **same output** from
 
 ```bash
-javac -d out out src/com/campus/shop/model/Shop.java src/com/campus/shop/model/Product.java src/com/campus/shop/model/Date.java src/com/campus/shop/app/Main.java src/com/campus/shop/util/PriceUtil.java
-java -cp out com.campus.shop.app.Main
+javac -d out out src/com/campus/shop/model/com.campus.shop.model.Shop.java src/com/campus/shop/model/com.campus.shop.model.Product.java src/com/campus/shop/model/com.campus.shop.model.Date.java src/com/campus/shop/app/com.campus.shop.app.Main.java src/com/campus/shop/util/com.campus.shop.util.PriceUtil.java
+java -cp out com.campus.shop.app.com.campus.shop.app.Main
 ```
 
 `out/` and `.class` files are in `.gitignore`. Do not commit them.
@@ -94,7 +94,7 @@ java -cp out com.campus.shop.app.Main
 
 ```bash
 mkdir -p src/com/campus/shop/model src/com/campus/shop/util src/com/campus/shop/app
-git mv src/Product.java src/com/campus/shop/model/Product.java
+git mv src/com.campus.shop.model.Product.java src/com/campus/shop/model/com.campus.shop.model.Product.java
 ```
 
 Then add `package com.campus.shop.model;` as the **first line** of the file.
@@ -106,10 +106,10 @@ Then add `package com.campus.shop.model;` as the **first line** of the file.
 ```java
 package com.campus.shop.app;                 // 1. package (first line of code)
 
-import com.campus.shop.model.Product;        // 2. imports
-import static com.campus.shop.util.PriceUtil.toBaht;
+import com.campus.shop.model.com.campus.shop.model.Product;        // 2. imports
+import static com.campus.shop.util.com.campus.shop.util.PriceUtil.toBaht;
 
-public class Main {                          // 3. class
+public class com.campus.shop.app.Main {                          // 3. class
     ...
 }
 ```
@@ -117,11 +117,11 @@ public class Main {                          // 3. class
 ### Run one check
 
 ```bash
-./scripts/run-test.sh ModelTest  src/com/campus/shop/model/Product.java     src/com/campus/shop/model
-./scripts/run-test.sh PublicTest src/com/campus/shop/model/Product.java     src/com/campus/shop/model
-./scripts/run-test.sh UtilTest   src/com/campus/shop/util/PriceUtil.java    src/com/campus/shop/model src/com/campus/shop/util
-./scripts/run-test.sh AppTest    src/com/campus/shop/app/StoreReport.java   src/com/campus/shop/model src/com/campus/shop/app/StoreReport.java
-./scripts/run-test.sh ImportTest src/com/campus/shop/app/Main.java          src/com
+./scripts/run-test.sh ModelTest  src/com/campus/shop/model/com.campus.shop.model.Product.java     src/com/campus/shop/model
+./scripts/run-test.sh PublicTest src/com/campus/shop/model/com.campus.shop.model.Product.java     src/com/campus/shop/model
+./scripts/run-test.sh UtilTest   src/com/campus/shop/util/com.campus.shop.util.PriceUtil.java    src/com/campus/shop/model src/com/campus/shop/util
+./scripts/run-test.sh AppTest    src/com/campus/shop/app/com.campus.shop.app.StoreReport.java   src/com/campus/shop/model src/com/campus/shop/app/com.campus.shop.app.StoreReport.java
+./scripts/run-test.sh ImportTest src/com/campus/shop/app/com.campus.shop.app.Main.java          src/com
 ./scripts/check-run.sh
 ```
 
@@ -133,7 +133,7 @@ Each check prints one line. `[x]` means it passes. `[ ]` means it fails, and the
 
 ```
 [x] each file starts with package com.campus.shop.model;
-[ ] Shop.addProduct(Product) is public - it has no access keyword
+[ ] com.campus.shop.model.Shop.addProduct(com.campus.shop.model.Product) is public - it has no access keyword
 ```
 
 The last line is the task status:
@@ -151,12 +151,12 @@ Lab 3 - Packages and import : task checklist
 --------------------------------------------
 Task 1  model package .. DONE
 Task 2  public ......... INCOMPLETE (8/10 checks)
-        [ ] Shop.addProduct(Product) is public - it has no access keyword
-        [ ] fields that are not constants are not public - field Product.name is public - only static final constants may be public
+        [ ] com.campus.shop.model.Shop.addProduct(com.campus.shop.model.Product) is public - it has no access keyword
+        [ ] fields that are not constants are not public - field com.campus.shop.model.Product.name is public - only static final constants may be public
 Task 3  util package ... DONE
-Task 4  StoreReport .... INCOMPLETE (does not compile)
-        StoreReport.java:6: error: cannot find symbol  class Date
-Task 5  Main imports ... NOT STARTED
+Task 4  com.campus.shop.app.StoreReport .... INCOMPLETE (does not compile)
+        com.campus.shop.app.StoreReport.java:6: error: cannot find symbol  class com.campus.shop.model.Date
+Task 5  com.campus.shop.app.Main imports ... NOT STARTED
 Task 6  Run full name .. NOT STARTED
 --------------------------------------------
 Done 2 of 6 tasks
@@ -169,8 +169,8 @@ Tick a box when the task is `DONE`.
 - [ ] Task 1 — model package
 - [ ] Task 2 — public across packages
 - [ ] Task 3 — util package
-- [ ] Task 4 — StoreReport and the two Dates
-- [ ] Task 5 — imports and import static in Main
+- [ ] Task 4 — com.campus.shop.app.StoreReport and the two Dates
+- [ ] Task 5 — imports and import static in com.campus.shop.app.Main
 - [ ] Task 6 — Run with the full name
 
 ---
@@ -179,19 +179,19 @@ Tick a box when the task is `DONE`.
 
 ### Task 1 — The model package (`ModelTest`)
 
-- Move `Product`, `Shop` and `Date` into `src/com/campus/shop/model/`.
+- Move `com.campus.shop.model.Product`, `com.campus.shop.model.Shop` and `com.campus.shop.model.Date` into `src/com/campus/shop/model/`.
 - Give each file the first line `package com.campus.shop.model;`
-- The old files `src/Product.java`, `src/Shop.java`, `src/Date.java` must be **gone** (move, do not copy).
+- The old files `src/com.campus.shop.model.Product.java`, `src/com.campus.shop.model.Shop.java`, `src/com.campus.shop.model.Date.java` must be **gone** (move, do not copy).
 
-`Product`, `Shop` and `Date` are in the same package, so they use each other with **no import**.
+`com.campus.shop.model.Product`, `com.campus.shop.model.Shop` and `com.campus.shop.model.Date` are in the same package, so they use each other with **no import**.
 
 **DONE when** all 5 checks pass:
 
 1. The 3 files are in `src/com/campus/shop/model/`
 2. The first line of code in each file is `package com.campus.shop.model;`
 3. The 3 old files are gone
-4. The classes load by their full name, for example `com.campus.shop.model.Product`
-5. After compiling, `out/com/campus/shop/model/Product.class` exists — `out/` has the same folders as `src/`
+4. The classes load by their full name, for example `com.campus.shop.model.com.campus.shop.model.Product`
+5. After compiling, `out/com/campus/shop/model/com.campus.shop.model.Product.class` exists — `out/` has the same folders as `src/`
 
 ### Task 2 — `public` across packages (`PublicTest`)
 
@@ -199,9 +199,9 @@ Classes in `app` and `util` will use the model classes. A member with **no acces
 
 | Class | Must be public |
 | --- | --- |
-| `Product` | both constructors, `printInfo()`, `getTotalProducts()`, `cheaper(...)`, constant `VAT` |
-| `Shop` | constructor, `addProduct(...)`, `printSummary()` |
-| `Date` | constructor (`toString()` already is) |
+| `com.campus.shop.model.Product` | both constructors, `printInfo()`, `getTotalProducts()`, `cheaper(...)`, constant `VAT` |
+| `com.campus.shop.model.Shop` | constructor, `addProduct(...)`, `printSummary()` |
+| `com.campus.shop.model.Date` | constructor (`toString()` already is) |
 
 - The 3 classes are already `public class`. Keep it.
 - Fields that are **not** constants (`name`, `price`, `items`, `day`, …) must **not** become `public`. Protecting fields is Lesson 5.
@@ -211,102 +211,102 @@ Classes in `app` and `util` will use the model classes. A member with **no acces
 
 ### Task 3 — The util package (`UtilTest`)
 
-- Move `PriceUtil` to `src/com/campus/shop/util/PriceUtil.java` with `package com.campus.shop.util;`
-- `PriceUtil` uses `Product.VAT`, and `Product` is now in another package. Add:
+- Move `com.campus.shop.util.PriceUtil` to `src/com/campus/shop/util/com.campus.shop.util.PriceUtil.java` with `package com.campus.shop.util;`
+- `com.campus.shop.util.PriceUtil` uses `com.campus.shop.model.Product.VAT`, and `com.campus.shop.model.Product` is now in another package. Add:
 
   ```java
-  import com.campus.shop.model.Product;
+  import com.campus.shop.model.com.campus.shop.model.Product;
   ```
 
 - Make `withVat`, `applyDiscount` and `toBaht` `public` (they stay `static`).
-- The constructor stays **`private`** — nobody should create a `PriceUtil` object.
+- The constructor stays **`private`** — nobody should create a `com.campus.shop.util.PriceUtil` object.
 
 **DONE when** all 5 checks pass:
 
 1. Right path and `package` line
-2. The old `src/PriceUtil.java` is gone
-3. The file has `import com.campus.shop.model.Product;`
+2. The old `src/com.campus.shop.util.PriceUtil.java` is gone
+3. The file has `import com.campus.shop.model.com.campus.shop.model.Product;`
 4. The 3 methods are `public static` and still give `16.05 THB` and `200.00 THB`
 5. The constructor is still `private`
 
 ## Part B — The app package
 
-### Task 4 — StoreReport and the two Dates (`AppTest`)
+### Task 4 — com.campus.shop.app.StoreReport and the two Dates (`AppTest`)
 
-`StoreReport` uses **two different classes called `Date`**:
+`com.campus.shop.app.StoreReport` uses **two different classes called `com.campus.shop.model.Date`**:
 
-- `saleDay` is **our** Date → `com.campus.shop.model.Date`
-- `printedAtMillis()` uses **Java's** Date → `java.util.Date`
+- `saleDay` is **our** com.campus.shop.model.Date → `com.campus.shop.model.com.campus.shop.model.Date`
+- `printedAtMillis()` uses **Java's** com.campus.shop.model.Date → `java.util.com.campus.shop.model.Date`
 
 You cannot import both with the same simple name. So **import one, and write the other one with its full name**.
 
-- Move `StoreReport` to `src/com/campus/shop/app/StoreReport.java` with `package com.campus.shop.app;`
-- Import our Date: `import com.campus.shop.model.Date;`
-- Keep `new java.util.Date()` with the full name. Do **not** add `import java.util.Date;`
-- `StoreReport` and `Main` will be in the **same package**, so the members of `StoreReport` do **not** need `public`.
+- Move `com.campus.shop.app.StoreReport` to `src/com/campus/shop/app/com.campus.shop.app.StoreReport.java` with `package com.campus.shop.app;`
+- Import our com.campus.shop.model.Date: `import com.campus.shop.model.com.campus.shop.model.Date;`
+- Keep `new java.util.com.campus.shop.model.Date()` with the full name. Do **not** add `import java.util.com.campus.shop.model.Date;`
+- `com.campus.shop.app.StoreReport` and `com.campus.shop.app.Main` will be in the **same package**, so the members of `com.campus.shop.app.StoreReport` do **not** need `public`.
 
 **DONE when** all 5 checks pass:
 
 1. Right path and `package` line
-2. The old `src/StoreReport.java` is gone
-3. Field `saleDay` has the type `com.campus.shop.model.Date`
+2. The old `src/com.campus.shop.app.StoreReport.java` is gone
+3. Field `saleDay` has the type `com.campus.shop.model.com.campus.shop.model.Date`
 4. `printHeader()` prints `=== Campus Store (7/12/2026) ===`
-5. `printedAtMillis()` returns the time now (± 5 seconds), and the file has no `import java.util.Date;`
+5. `printedAtMillis()` returns the time now (± 5 seconds), and the file has no `import java.util.com.campus.shop.model.Date;`
 
-### Task 5 — imports and `import static` in Main (`ImportTest`)
+### Task 5 — imports and `import static` in com.campus.shop.app.Main (`ImportTest`)
 
-- Move `Main` to `src/com/campus/shop/app/Main.java` with `package com.campus.shop.app;`
+- Move `com.campus.shop.app.Main` to `src/com/campus/shop/app/com.campus.shop.app.Main.java` with `package com.campus.shop.app;`
 - Import **each** model class it uses, **one class per line**:
 
   ```java
-  import com.campus.shop.model.Product;
-  import com.campus.shop.model.Shop;
-  import com.campus.shop.model.Date;
-  import com.campus.shop.util.PriceUtil;
+  import com.campus.shop.model.com.campus.shop.model.Product;
+  import com.campus.shop.model.com.campus.shop.model.Shop;
+  import com.campus.shop.model.com.campus.shop.model.Date;
+  import com.campus.shop.util.com.campus.shop.util.PriceUtil;
   ```
 
   `import com.campus.shop.*;` does **not** work: `*` does not include sub-packages.
 
-- Use `import static` for the two PriceUtil methods, then call them **without** the class name:
+- Use `import static` for the two com.campus.shop.util.PriceUtil methods, then call them **without** the class name:
 
   ```java
-  import static com.campus.shop.util.PriceUtil.toBaht;
-  import static com.campus.shop.util.PriceUtil.withVat;
+  import static com.campus.shop.util.com.campus.shop.util.PriceUtil.toBaht;
+  import static com.campus.shop.util.com.campus.shop.util.PriceUtil.withVat;
   ...
   System.out.println("Pen with VAT: " + toBaht(withVat(15.0)));
   ```
 
-- **No** import for `StoreReport` (same package) and **none** for `String` or `System` (they are in `java.lang`).
+- **No** import for `com.campus.shop.app.StoreReport` (same package) and **none** for `String` or `System` (they are in `java.lang`).
 
 **DONE when** all 5 checks pass:
 
 1. Right path and `package` line
-2. The old `src/Main.java` is gone
+2. The old `src/com.campus.shop.app.Main.java` is gone
 3. The whole project compiles
-4. The file has the 2 `import static` lines, and no `PriceUtil.toBaht(` or `PriceUtil.withVat(`
-5. No import of `StoreReport`, `java.lang` or `com.campus.shop.*`
+4. The file has the 2 `import static` lines, and no `com.campus.shop.util.PriceUtil.toBaht(` or `com.campus.shop.util.PriceUtil.withVat(`
+5. No import of `com.campus.shop.app.StoreReport`, `java.lang` or `com.campus.shop.*`
 
 ### Task 6 — Run with the full name (`check-run.sh`)
 
 Compile everything into `out/`, then run the class by its **full name**:
 
 ```bash
-javac -d out src/com/campus/shop/model/Shop.java src/com/campus/shop/model/Product.java src/com/campus/shop/model/Date.java src/com/campus/shop/app/Main.java src/com/campus/shop/util/PriceUtil.java
-java -cp out com.campus.shop.app.Main
+javac -d out src/com/campus/shop/model/com.campus.shop.model.Shop.java src/com/campus/shop/model/com.campus.shop.model.Product.java src/com/campus/shop/model/com.campus.shop.model.Date.java src/com/campus/shop/app/com.campus.shop.app.Main.java src/com/campus/shop/util/com.campus.shop.util.PriceUtil.java
+java -cp out com.campus.shop.app.com.campus.shop.app.Main
 ```
 
 `src/*.java` does **not** work any more: there are no `.java` files directly in `src/`. `src/com/campus/shop/*/*.java` means "every `.java` file in every folder under `com/campus/shop/`" (`model`, `util` and `app`).
 
-`java -cp out Main` does **not** work any more. The class is now called `com.campus.shop.app.Main`, and the JVM needs the full name. It finds the file at `out/com/campus/shop/app/Main.class`.
+`java -cp out com.campus.shop.app.Main` does **not** work any more. The class is now called `com.campus.shop.app.com.campus.shop.app.Main`, and the JVM needs the full name. It finds the file at `out/com/campus/shop/app/com.campus.shop.app.Main.class`.
 
-**DONE when** `out/com/campus/shop/app/Main.class` exists and the output is exactly:
+**DONE when** `out/com/campus/shop/app/com.campus.shop.app.Main.class` exists and the output is exactly:
 
 ```
 Products created: 3
 Pen with VAT: 16.05 THB
 Bag 20% off: 200.00 THB
 Cheaper: P002 Pen - 15.0 THB (stock: 0)
-Shop: Campus Store (3 products)
+com.campus.shop.model.Shop: Campus Store (3 products)
 Total stock value: 1940.0 THB
 === Campus Store (7/12/2026) ===
 Reports printed: 1
@@ -321,5 +321,5 @@ Reports printed: 1
 - `package` is **not** the first line of code: it must come before every `import` and the class.
 - `import com.campus.shop.*;` to get the model classes: `*` does not include sub-packages.
 - Making **fields** `public` to fix "cannot be accessed from outside package": make the **constructor or method** public, not the field.
-- Adding `import java.util.Date;` next to our Date: two imports with the same simple name do not compile. Use the full name `java.util.Date` for Java's one.
-- `java -cp out Main` after the move: use the full name `com.campus.shop.app.Main`.
+- Adding `import java.util.com.campus.shop.model.Date;` next to our com.campus.shop.model.Date: two imports with the same simple name do not compile. Use the full name `java.util.com.campus.shop.model.Date` for Java's one.
+- `java -cp out com.campus.shop.app.Main` after the move: use the full name `com.campus.shop.app.com.campus.shop.app.Main`.

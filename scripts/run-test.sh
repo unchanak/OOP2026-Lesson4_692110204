@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run one task test.
 # Usage: ./scripts/run-test.sh <TestName> <first-new-file> <source files or folders...>
-#   example: ./scripts/run-test.sh ModelTest src/com/campus/shop/model/Product.java src/com/campus/shop/model
+#   example: ./scripts/run-test.sh ModelTest src/com/campus/shop/model/com.campus.shop.model.Product.java src/com/campus/shop/model
 # <first-new-file> is the file this task creates at its NEW path.
 # If it does not exist yet, the task is NOT STARTED.
 # Only the listed files and folders are compiled, so a file that is not

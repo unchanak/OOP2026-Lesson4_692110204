@@ -1,9 +1,9 @@
 // Task 3 - The util package. Do not edit.
-// PriceUtil is loaded by its full name with reflection, so this test
+// com.campus.shop.util.PriceUtil is loaded by its full name with reflection, so this test
 // compiles even before you move the file.
 public class UtilTest {
-    static final String FILE = "src/com/campus/shop/util/PriceUtil.java";
-    static final String NAME = "com.campus.shop.util.PriceUtil";
+    static final String FILE = "src/com/campus/shop/util/com.campus.shop.util.PriceUtil.java";
+    static final String NAME = "com.campus.shop.util.com.campus.shop.util.PriceUtil";
     static final Class<?>[] D = {double.class};
     static final Class<?>[] DI = {double.class, int.class};
 
@@ -20,16 +20,16 @@ public class UtilTest {
     public static void main(String[] args) {
         System.out.println("=== Task 3: util package ===");
 
-        Check.test("PriceUtil.java is in src/com/campus/shop/util/ with package com.campus.shop.util;",
+        Check.test("com.campus.shop.util.PriceUtil.java is in src/com/campus/shop/util/ with package com.campus.shop.util;",
                 () -> Check.packageLine(FILE, "com.campus.shop.util"));
 
-        Check.test("old file src/PriceUtil.java is gone", () -> Check.exists("src/PriceUtil.java")
-                ? "src/PriceUtil.java is still there - move the file, do not copy it" : null);
+        Check.test("old file src/com.campus.shop.util.PriceUtil.java is gone", () -> Check.exists("src/com.campus.shop.util.PriceUtil.java")
+                ? "src/com.campus.shop.util.PriceUtil.java is still there - move the file, do not copy it" : null);
 
-        Check.test("PriceUtil.java has import com.campus.shop.model.Product;", () -> {
+        Check.test("com.campus.shop.util.PriceUtil.java has import com.campus.shop.model.com.campus.shop.model.Product;", () -> {
             String src = Check.sourceOf(FILE);
-            if (Check.count(src, "(?m)^\\s*import\\s+com\\.campus\\.shop\\.model\\.Product\\s*;") > 0) return null;
-            return "PriceUtil uses Product.VAT, so import the class Product";
+            if (Check.count(src, "(?m)^\\s*import\\s+com\\.campus\\.shop\\.model\\.com.campus.shop.model.Product\\s*;") > 0) return null;
+            return "com.campus.shop.util.PriceUtil uses com.campus.shop.model.Product.VAT, so import the class com.campus.shop.model.Product";
         });
 
         Check.test("withVat, applyDiscount and toBaht are public static and still work", () -> {
@@ -49,7 +49,7 @@ public class UtilTest {
             Class<?> u = Check.need(NAME);
             java.lang.reflect.Constructor<?>[] all = u.getDeclaredConstructors();
             if (all.length != 1) return "found " + all.length + " constructors, need exactly 1";
-            if (!Check.isPrivate(all[0])) return "it is not private - nobody should create a PriceUtil object";
+            if (!Check.isPrivate(all[0])) return "it is not private - nobody should create a com.campus.shop.util.PriceUtil object";
             return null;
         });
 

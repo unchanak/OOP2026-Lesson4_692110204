@@ -48,8 +48,8 @@ echo "$LINE"
 run_task 1 "model package" bash scripts/run-test.sh ModelTest  $M/Product.java     $M
 run_task 2 "public"        bash scripts/run-test.sh PublicTest $M/Product.java     $M
 run_task 3 "util package"  bash scripts/run-test.sh UtilTest   $U/PriceUtil.java   $M $U
-run_task 4 "StoreReport"   bash scripts/run-test.sh AppTest    $A/StoreReport.java $M $A/StoreReport.java
-run_task 5 "Main imports"  bash scripts/run-test.sh ImportTest $A/Main.java        src/com
+run_task 4 "StoreReport"   bash scripts/run-test.sh AppTest    $A/com.campus.shop.app.StoreReport.java $M $A/com.campus.shop.app.StoreReport.java
+run_task 5 "Main imports"  bash scripts/run-test.sh ImportTest $A/com.campus.shop.app.Main.java        src/com
 run_task 6 "Run full name" bash scripts/check-run.sh
 echo "$LINE"
 echo "Done $DONE_COUNT of 6 tasks"

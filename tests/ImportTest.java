@@ -1,18 +1,18 @@
-// Task 5 - imports and import static in Main. Do not edit.
-// Main is loaded by its full name with reflection, so this test compiles
+// Task 5 - imports and import static in com.campus.shop.app.Main. Do not edit.
+// com.campus.shop.app.Main is loaded by its full name with reflection, so this test compiles
 // even before you move the file.
 public class ImportTest {
-    static final String FILE = "src/com/campus/shop/app/Main.java";
-    static final String NAME = "com.campus.shop.app.Main";
+    static final String FILE = "src/com/campus/shop/app/com.campus.shop.app.Main.java";
+    static final String NAME = "com.campus.shop.app.com.campus.shop.app.Main";
 
     public static void main(String[] args) {
-        System.out.println("=== Task 5: Main imports ===");
+        System.out.println("=== Task 5: com.campus.shop.app.Main imports ===");
 
-        Check.test("Main.java is in src/com/campus/shop/app/ with package com.campus.shop.app;",
+        Check.test("com.campus.shop.app.Main.java is in src/com/campus/shop/app/ with package com.campus.shop.app;",
                 () -> Check.packageLine(FILE, "com.campus.shop.app"));
 
-        Check.test("old file src/Main.java is gone", () -> Check.exists("src/Main.java")
-                ? "src/Main.java is still there - move the file, do not copy it" : null);
+        Check.test("old file src/com.campus.shop.app.Main.java is gone", () -> Check.exists("src/com.campus.shop.app.Main.java")
+                ? "src/com.campus.shop.app.Main.java is still there - move the file, do not copy it" : null);
 
         Check.test("the whole project compiles and " + NAME + " has main", () -> {
             Class<?> c = Check.need(NAME);
@@ -27,21 +27,21 @@ public class ImportTest {
             String src = Check.sourceOf(FILE);
             String[] names = {"toBaht", "withVat"};
             for (String n : names) {
-                if (Check.count(src, "(?m)^\\s*import\\s+static\\s+com\\.campus\\.shop\\.util\\.PriceUtil\\."
+                if (Check.count(src, "(?m)^\\s*import\\s+static\\s+com\\.campus\\.shop\\.util\\.com.campus.shop.util.PriceUtil\\."
                         + n + "\\s*;") == 0) {
-                    return "missing import static com.campus.shop.util.PriceUtil." + n + ";";
+                    return "missing import static com.campus.shop.util.com.campus.shop.util.PriceUtil." + n + ";";
                 }
-                if (Check.count(src, "PriceUtil\\s*\\.\\s*" + n + "\\s*\\(") > 0) {
-                    return "found PriceUtil." + n + "( - write " + n + "(...) without the class name";
+                if (Check.count(src, "com.campus.shop.util.PriceUtil\\s*\\.\\s*" + n + "\\s*\\(") > 0) {
+                    return "found com.campus.shop.util.PriceUtil." + n + "( - write " + n + "(...) without the class name";
                 }
             }
             return null;
         });
 
-        Check.test("no import for StoreReport, java.lang or com.campus.shop.*", () -> {
+        Check.test("no import for com.campus.shop.app.StoreReport, java.lang or com.campus.shop.*", () -> {
             String src = Check.sourceOf(FILE);
             if (Check.count(src, "(?m)^\\s*import\\s+(static\\s+)?[\\w.]*\\bStoreReport\\s*;") > 0) {
-                return "StoreReport is in the same package - it needs no import";
+                return "com.campus.shop.app.StoreReport is in the same package - it needs no import";
             }
             if (Check.count(src, "(?m)^\\s*import\\s+(static\\s+)?java\\.lang\\.") > 0) {
                 return "classes in java.lang (String, System ...) need no import";

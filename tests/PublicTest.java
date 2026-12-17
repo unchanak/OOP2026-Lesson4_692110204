@@ -55,9 +55,9 @@ public class PublicTest {
     public static void main(String[] args) {
         System.out.println("=== Task 2: public ===");
 
-        product = Check.loadClass(PKG + "Product");
-        shop = Check.loadClass(PKG + "Shop");
-        date = Check.loadClass(PKG + "Date");
+        product = Check.loadClass(PKG + "com.campus.shop.model.Product");
+        shop = Check.loadClass(PKG + "com.campus.shop.model.Shop");
+        date = Check.loadClass(PKG + "com.campus.shop.model.Date");
         Class<?> P = product == null ? Object.class : product;
 
         boolean any = isPublicConstructor(product, S, S, D, I, S)
@@ -75,36 +75,36 @@ public class PublicTest {
             Check.notStarted("No member from the Task 2 table is public yet.");
         }
 
-        // Product
-        Check.test("class Product and both its constructors are public", () -> {
-            String d = publicClass(product, "Product");
+        // com.campus.shop.model.Product
+        Check.test("class com.campus.shop.model.Product and both its constructors are public", () -> {
+            String d = publicClass(product, "com.campus.shop.model.Product");
             if (d == null) d = publicConstructor(product, S, S, D, I, S);
             if (d == null) d = publicConstructor(product, S, S, D);
             return d;
         });
-        method(product, "Product", "printInfo");
-        method(product, "Product", "getTotalProducts");
-        method(product, "Product", "cheaper", P, P);
-        Check.test("constant Product.VAT is public", () -> {
-            if (product == null) return "class " + PKG + "Product not found - do Task 1 first";
+        method(product, "com.campus.shop.model.Product", "printInfo");
+        method(product, "com.campus.shop.model.Product", "getTotalProducts");
+        method(product, "com.campus.shop.model.Product", "cheaper", P, P);
+        Check.test("constant com.campus.shop.model.Product.VAT is public", () -> {
+            if (product == null) return "class " + PKG + "com.campus.shop.model.Product not found - do Task 1 first";
             java.lang.reflect.Field f = Check.field(product, "VAT");
             if (f == null) return "constant VAT not found";
             if (!Check.isPublic(f)) return Check.accessOf(f.getModifiers());
             return null;
         });
 
-        // Shop
-        Check.test("class Shop and Shop(String) are public", () -> {
-            String d = publicClass(shop, "Shop");
+        // com.campus.shop.model.Shop
+        Check.test("class com.campus.shop.model.Shop and com.campus.shop.model.Shop(String) are public", () -> {
+            String d = publicClass(shop, "com.campus.shop.model.Shop");
             if (d == null) d = publicConstructor(shop, S);
             return d;
         });
-        method(shop, "Shop", "addProduct", P);
-        method(shop, "Shop", "printSummary");
+        method(shop, "com.campus.shop.model.Shop", "addProduct", P);
+        method(shop, "com.campus.shop.model.Shop", "printSummary");
 
-        // Date
-        Check.test("class Date and Date(int, int, int) are public", () -> {
-            String d = publicClass(date, "Date");
+        // com.campus.shop.model.Date
+        Check.test("class com.campus.shop.model.Date and com.campus.shop.model.Date(int, int, int) are public", () -> {
+            String d = publicClass(date, "com.campus.shop.model.Date");
             if (d == null) d = publicConstructor(date, I, I, I);
             return d;
         });

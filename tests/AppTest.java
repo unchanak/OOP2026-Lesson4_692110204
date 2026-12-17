@@ -1,11 +1,11 @@
-// Task 4 - StoreReport and the two Dates. Do not edit.
-// StoreReport is loaded by its full name with reflection, so this test
+// Task 4 - com.campus.shop.app.StoreReport and the two Dates. Do not edit.
+// com.campus.shop.app.StoreReport is loaded by its full name with reflection, so this test
 // compiles even before you move the file. The test is in another package,
 // so it uses setAccessible(true) to call members that are not public.
 public class AppTest {
-    static final String FILE = "src/com/campus/shop/app/StoreReport.java";
-    static final String NAME = "com.campus.shop.app.StoreReport";
-    static final String DATE = "com.campus.shop.model.Date";
+    static final String FILE = "src/com/campus/shop/app/com.campus.shop.app.StoreReport.java";
+    static final String NAME = "com.campus.shop.app.com.campus.shop.app.StoreReport";
+    static final String DATE = "com.campus.shop.model.com.campus.shop.model.Date";
 
     static Object makeReport() throws Exception {
         Class<?> r = Check.need(NAME);
@@ -22,15 +22,15 @@ public class AppTest {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Task 4: StoreReport ===");
+        System.out.println("=== Task 4: com.campus.shop.app.StoreReport ===");
 
-        Check.test("StoreReport.java is in src/com/campus/shop/app/ with package com.campus.shop.app;",
+        Check.test("com.campus.shop.app.StoreReport.java is in src/com/campus/shop/app/ with package com.campus.shop.app;",
                 () -> Check.packageLine(FILE, "com.campus.shop.app"));
 
-        Check.test("old file src/StoreReport.java is gone", () -> Check.exists("src/StoreReport.java")
-                ? "src/StoreReport.java is still there - move the file, do not copy it" : null);
+        Check.test("old file src/com.campus.shop.app.StoreReport.java is gone", () -> Check.exists("src/com.campus.shop.app.StoreReport.java")
+                ? "src/com.campus.shop.app.StoreReport.java is still there - move the file, do not copy it" : null);
 
-        Check.test("field saleDay is OUR Date (" + DATE + ")", () -> {
+        Check.test("field saleDay is OUR com.campus.shop.model.Date (" + DATE + ")", () -> {
             Class<?> r = Check.need(NAME);
             java.lang.reflect.Field f = Check.field(r, "saleDay");
             if (f == null) return "field saleDay not found";
@@ -44,10 +44,10 @@ public class AppTest {
             return Check.sameLines(new String[] {"=== Campus Store (7/12/2026) ==="}, out);
         });
 
-        Check.test("printedAtMillis() uses Java's Date by its full name java.util.Date", () -> {
+        Check.test("printedAtMillis() uses Java's com.campus.shop.model.Date by its full name java.util.com.campus.shop.model.Date", () -> {
             String src = Check.sourceOf(FILE);
-            if (Check.count(src, "(?m)^\\s*import\\s+java\\.util\\.Date\\s*;") > 0) {
-                return "remove import java.util.Date; - write java.util.Date in full instead";
+            if (Check.count(src, "(?m)^\\s*import\\s+java\\.util\\.com.campus.shop.model.Date\\s*;") > 0) {
+                return "remove import java.util.com.campus.shop.model.Date; - write java.util.com.campus.shop.model.Date in full instead";
             }
             Object report = makeReport();
             java.lang.reflect.Method m = method(report.getClass(), "printedAtMillis");

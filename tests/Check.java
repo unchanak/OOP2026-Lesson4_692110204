@@ -1,6 +1,6 @@
 // Helper for all tests and scripts. Do not edit.
 // The tests load your classes by their FULL name with reflection
-// (for example "com.campus.shop.model.Product"), so every test compiles
+// (for example "com.campus.shop.model.com.campus.shop.model.Product"), so every test compiles
 // even before you move the files.
 public class Check {
     // One check. Return null when it passes, or a short reason when it fails.
@@ -131,7 +131,7 @@ public class Check {
         return "it has no access keyword";
     }
 
-    // "addProduct(Product)"
+    // "addProduct(com.campus.shop.model.Product)"
     static String signature(String name, Class<?>... types) {
         String list = "";
         for (int i = 0; i < types.length; i++) {
@@ -285,7 +285,7 @@ public class Check {
         if (args.length >= 3 && args[0].equals("--run")) {
             String classFile = args[1];
             check(classFile + " exists (out mirrors src)", exists(classFile),
-                    "not found - is the package line of Main.java right?");
+                    "not found - is the package line of com.campus.shop.app.Main.java right?");
             String output = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(args[2])), "UTF-8");
             String[] got = lines(output);
             int n = args.length - 3;
